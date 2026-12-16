@@ -26,6 +26,9 @@ jobs:
       - name: Prettier
         run: npm run format:check
 
+      - name: Type check
+        run: npm run check:types
+
   build:
     name: Build
     runs-on: ubuntu-latest
