@@ -33,10 +33,21 @@
 
     const mouse = { x: -1000, y: -1000, active: false };
     let particles: Particle[] = [];
+    // Size of the drawing area in CSS pixels
+    let width = 0;
+    let height = 0;
 
+    // Match the screen's pixel density (capped at 2x) so lines stay sharp on
+    // Retina displays, while all drawing still uses CSS pixel coordinates.
     const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
     const createParticles = () => {
@@ -44,8 +55,8 @@
       for (let i = 0; i < PARTICLE_COUNT; i++) {
         const angle = Math.random() * Math.PI * 2;
         particles.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
+          x: Math.random() * width,
+          y: Math.random() * height,
           vx: Math.cos(angle) * BASE_SPEED,
           vy: Math.sin(angle) * BASE_SPEED,
           r: Math.random() * 1.5 + 0.5,
@@ -54,7 +65,7 @@
     };
 
     const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.clearRect(0, 0, width, height);
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -81,10 +92,10 @@
         p.x += p.vx;
         p.y += p.vy;
 
-        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-        p.x = Math.max(0, Math.min(canvas.width, p.x));
-        p.y = Math.max(0, Math.min(canvas.height, p.y));
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+        p.x = Math.max(0, Math.min(width, p.x));
+        p.y = Math.max(0, Math.min(height, p.y));
 
         const nearCursor = mouse.active && mouseDist < MOUSE_RADIUS;
         const cursorFactor = nearCursor ? 1 - mouseDist / MOUSE_RADIUS : 0;
