@@ -37,6 +37,7 @@ const shareImageAlt = "Muhammad Danial Khilji, Data Scientist and AI Engineer";
     <title>{title}</title>
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    <link rel="sitemap" href={`${import.meta.env.BASE_URL}sitemap-index.xml`} />
 
     <!-- Link previews (LinkedIn, Slack, WhatsApp, X and others) -->
     <meta property="og:type" content="website" />
