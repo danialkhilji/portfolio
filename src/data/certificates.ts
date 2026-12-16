@@ -292,10 +292,6 @@ export const certificatesByYear: CertificateYear[] = [
     ],
   },
   {
-    year: 2023,
-    certificates: [],
-  },
-  {
     year: 2022,
     certificates: [
       {

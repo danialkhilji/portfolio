@@ -9,7 +9,7 @@ export interface CareerEntry {
   bulletPrefix?: string;
 }
 
-export const careerEntries: CareerEntry[] = [
+export const experienceEntries: CareerEntry[] = [
   {
     title: "Data Scientist",
     organization: "WPP",
@@ -18,7 +18,7 @@ export const careerEntries: CareerEntry[] = [
     bullets: [
       "Conceived, architected, and led the development of WPP's taxonomy mapping platform — a semantic knowledge system using embedding-based similarity and weighted graph algorithms, generating 513,000+ mappings across 719 audience segments, 90 markets, and 9 ad-tech platforms including Meta, Google, Amazon, TikTok, and LinkedIn.",
       "Define and drive the end-to-end technical roadmap in collaboration with product and engineering stakeholders, prioritising model accuracy, pipeline automation, and feature development.",
-      "Productionized the taxonomy mapping system as a Python library powering the Audience Translator web application — adopted by 5,000+ users across 90 markets, with configurable embedding model weighting, automated KPI generation, and modular evaluation pipelines.",
+      "Productionized the taxonomy mapping system as a Python library powering the Audience Translator web application — adopted by 10K+ users across 90 markets, with configurable embedding model weighting, automated KPI generation, and modular evaluation pipelines.",
       "Led the design and integration of automated mapping pipelines with Airflow, reducing turnaround from weeks to under one week (60% reduction) and saving ~60 hours of manual effort per mapping cycle.",
       "Designed and implemented a rigorous evaluation framework using text corruption strategies and ground-truth validation, establishing a 70% precision baseline that guided subsequent model improvements.",
       "Integrated fine-tuned BERT-based models and developed a proprietary weighted similarity algorithm, improving mapping accuracy from 70% to 86% through systematic experimentation across 7+ model configurations.",
@@ -115,6 +115,9 @@ export const careerEntries: CareerEntry[] = [
       "Attended a clinical attachment program at the Emergency Medicine department of Sultan Qaboos University Hospital.",
     ],
   },
+];
+
+export const educationEntries: CareerEntry[] = [
   {
     title: "Master's in Applied Data Science",
     organization: "University of Lancashire",
