@@ -6,16 +6,18 @@ import { Icon } from "astro-icon/components";
   id="scroll-to-top"
   aria-label="Scroll to top"
   class="fixed bottom-6 right-6 z-50 flex w-10 h-10 rounded-full bg-dark-card border border-dark-border text-dark-text shadow-lg hover:bg-dark-accent hover:text-dark-bg hover:border-dark-accent cursor-pointer items-center justify-center opacity-0 translate-y-4 pointer-events-none transition-all duration-500 ease-in-out"
+  transition:persist
 >
   <Icon name="bi:arrow-up" class="w-5 h-5" />
 </button>
 
 <script>
-  function initScrollToTop() {
-    const btn = document.getElementById("scroll-to-top");
-    if (!btn) return;
+  // Runs once per visit. The button is kept across page changes
+  // (transition:persist), so its listeners are only added a single time.
+  const btn = document.getElementById("scroll-to-top");
 
-    const handleScroll = () => {
+  if (btn) {
+    const updateVisibility = () => {
       if (window.scrollY > 300) {
         btn.classList.remove(
           "opacity-0",
@@ -29,16 +31,12 @@ import { Icon } from "astro-icon/components";
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    // A new page starts at the top, so hide the button after each navigation
+    document.addEventListener("astro:page-load", updateVisibility);
 
     btn.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
-
-  // Initialize on page load
-  initScrollToTop();
-
-  // Re-initialize after view transitions
-  document.addEventListener("astro:after-swap", initScrollToTop);
 </script>
