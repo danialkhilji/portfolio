@@ -1,3 +1,7 @@
+import type { ImageMetadata } from "astro";
+import homeosBanner from "../assets/projects/homeos_social_preview.webp";
+import jarvisIcon from "../assets/projects/jarvis_icon.png";
+
 export interface Project {
   title: string;
   date?: string;
@@ -6,9 +10,9 @@ export interface Project {
   contributors?: string;
   githubUrl?: string;
   websiteUrl?: string;
-  image?: string;
+  image?: ImageMetadata;
   imageAlt?: string;
-  icon?: string;
+  icon?: ImageMetadata;
 }
 
 export const projects: Project[] = [
@@ -25,7 +29,7 @@ export const projects: Project[] = [
       "Deployed as a PWA with remote access via Tailscale VPN, automated database backups, CI/CD via GitHub Actions, pre-push hooks, and 135+ backend tests.",
     ],
     githubUrl: "https://github.com/danialkhilji/HomeOS/tree/main",
-    image: "projects/homeos_social_preview.webp",
+    image: homeosBanner,
     imageAlt:
       "HomeOS banner reading 'A self-hosted family dashboard for your kitchen touchscreen', listing chores, shopping lists, calendar, prayer times, bin collection and notes, next to a screenshot of the dashboard",
   },
@@ -43,7 +47,7 @@ export const projects: Project[] = [
       "FastAPI backend proxy deployed on Railway with JWT auth, email verification, Stripe subscription billing, rate limiting, and GDPR data export and account deletion; 360+ app tests and 120+ backend tests with GitHub Actions CI.",
     ],
     websiteUrl: "https://danialkhilji.github.io/jarvis-website/",
-    icon: "projects/jarvis_icon.png",
+    icon: jarvisIcon,
   },
   {
     title: "Personal Portfolio Website",

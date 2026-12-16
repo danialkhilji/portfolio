@@ -5,6 +5,7 @@ import TimelineVertical from "../components/TimelineVertical.astro";
 import TimelineYearMarker from "../components/TimelineYearMarker.astro";
 import { projects } from "../data/projects";
 import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
 
 function getYear(date?: string): number | null {
   if (!date) return null;
@@ -104,12 +105,14 @@ for (const project of projects) {
                       )}
                       {project.image && (
                         <div class="mt-4 flex justify-center">
-                          <img
-                            src={`${import.meta.env.BASE_URL}${project.image}`}
+                          <Image
+                            src={project.image}
                             alt={
                               project.imageAlt ?? `${project.title} screenshot`
                             }
-                            class="rounded-lg w-full"
+                            widths={[480, 800, 1280]}
+                            sizes="(min-width: 768px) 726px, 90vw"
+                            class="rounded-lg w-full h-auto"
                           />
                         </div>
                       )}
@@ -119,9 +122,11 @@ for (const project of projects) {
                             <div class="jarvis-glow" />
                             <div class="jarvis-ring-outer" />
                             <div class="jarvis-ring-inner" />
-                            <img
-                              src={`${import.meta.env.BASE_URL}${project.icon}`}
+                            <Image
+                              src={project.icon}
                               alt={`${project.title} icon`}
+                              width={60}
+                              densities={[1, 2]}
                               class="jarvis-icon-img"
                             />
                           </div>
