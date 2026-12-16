@@ -11,7 +11,7 @@
     "format": "prettier --write src/",
     "check:links": "linkinator http://localhost:4321/portfolio/ --recurse --skip \"researchgate\\.net|linkedin\\.com|medium\\.com\"",
     "check:a11y": "pa11y-ci",
-    "check:all": "npm run lint && npm run format && npm run build && sh -c 'npm run preview & sleep 5 && npm run check:links && npm run check:a11y; kill $!'"
+    "check:all": "npm run lint && npm run format:check && npm run build && sh -c 'npm run preview & sleep 5 && npm run check:links && npm run check:a11y; kill $!'"
   },
   "dependencies": {
     "@astrojs/tailwind": "^6.0.2",
