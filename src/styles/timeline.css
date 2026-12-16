@@ -247,3 +247,26 @@
     border-left: 3px solid #4cc9f0;
   }
 }
+
+/* "Reduce motion" setting: show everything in place without animating */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  /* Cards and the home page appear straight away instead of fading in */
+  .animate-fadeInUp {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .career-accordion-body,
+  .career-accordion[open] .career-accordion-body,
+  .jarvis-icon-wrapper,
+  .jarvis-glow,
+  .jarvis-ring-outer,
+  .jarvis-ring-inner {
+    animation: none !important;
+  }
+}

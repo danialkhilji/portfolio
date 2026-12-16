@@ -31,8 +31,10 @@
     const CURSOR_PARTICLE_OPACITY = 0.65;
     const CURSOR_LINE_OPACITY = 0.45;
 
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const mouse = { x: -1000, y: -1000, active: false };
     let particles: Particle[] = [];
+    let running = false;
     // Size of the drawing area in CSS pixels
     let width = 0;
     let height = 0;
@@ -149,11 +151,27 @@
         }
       }
 
+      // With "Reduce motion" on, stop after one frame and leave a still picture
+      if (reducedMotion.matches) {
+        running = false;
+        return;
+      }
       requestAnimationFrame(animate);
     };
 
-    window.addEventListener("resize", resize);
+    // Draws one frame, and keeps animating unless "Reduce motion" is on
+    const start = () => {
+      if (running) return;
+      running = true;
+      requestAnimationFrame(animate);
+    };
+
+    window.addEventListener("resize", () => {
+      resize();
+      start(); // resizing clears the canvas, so redraw the still picture
+    });
     window.addEventListener("mousemove", (e) => {
+      if (reducedMotion.matches) return;
       mouse.x = e.clientX;
       mouse.y = e.clientY;
       mouse.active = true;
@@ -161,9 +179,13 @@
     window.addEventListener("mouseleave", () => {
       mouse.active = false;
     });
+    reducedMotion.addEventListener("change", () => {
+      mouse.active = false;
+      start();
+    });
 
     resize();
     createParticles();
-    animate();
+    start();
   }
 </script>
