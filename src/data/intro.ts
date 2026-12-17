@@ -28,7 +28,7 @@ export const socialLinks: SocialLink[] = [
   {
     label: "ResearchGate",
     url: "https://www.researchgate.net/profile/Danial-Khilji",
-    icon: "bi:journal-text",
+    icon: "simple-icons:researchgate",
   },
   {
     label: "Email",
