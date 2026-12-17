@@ -36,7 +36,7 @@ export const technologies: Skill[] = [
   { label: "SQLAlchemy", icon: "devicon:sqlalchemy" },
   { label: "R", icon: "devicon:r" },
   { label: "C++", icon: "devicon:cplusplus" },
-  { label: "LangChain", icon: "logos/langgraph-color.svg", iconType: "local" },
+  { label: "LangChain", icon: "simple-icons:langchain" },
   { label: "LangGraph", icon: "logos/langgraph-color.svg", iconType: "local" },
   { label: "Neo4j", icon: "devicon:neo4j" },
   { label: "OpenAI API", icon: "simple-icons:openai" },
@@ -84,7 +84,7 @@ export const technologies: Skill[] = [
   { label: "Matlab", icon: "devicon:matlab" },
   { label: "Matlab Simulink", icon: "devicon:matlab" },
   {
-    label: "Google Studio",
+    label: "Looker Studio",
     icon: "logos/google-datastudio.svg",
     iconType: "local",
   },
