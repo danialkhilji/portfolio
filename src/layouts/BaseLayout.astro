@@ -1,5 +1,5 @@
 ---
-import { ViewTransitions } from "astro:transitions";
+import { ClientRouter } from "astro:transitions";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import ScrollToTop from "../components/ScrollToTop.astro";
@@ -10,13 +10,22 @@ interface Props {
   title: string;
   description?: string;
   activePage: string;
+  noindex?: boolean;
 }
 
 const {
   title,
   description = "Portfolio of Muhammad Danial Khilji - Data Scientist and AI Engineer",
   activePage,
+  noindex = false,
 } = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const shareImage = new URL(
+  `${import.meta.env.BASE_URL}og-image.png`,
+  Astro.site,
+);
+const shareImageAlt = "Muhammad Danial Khilji, Data Scientist and AI Engineer";
 ---
 
 <!doctype html>
@@ -26,6 +35,25 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    <link rel="sitemap" href={`${import.meta.env.BASE_URL}sitemap-index.xml`} />
+
+    <!-- Link previews (LinkedIn, Slack, WhatsApp, X and others) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Muhammad Danial Khilji" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={shareImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareImageAlt} />
     <link
       rel="icon"
       type="image/svg+xml"
@@ -36,7 +64,7 @@ const {
       type="image/x-icon"
       href={`${import.meta.env.BASE_URL}favicon.ico`}
     />
-    <ViewTransitions />
+    <ClientRouter />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PC75KPG2LB"
     ></script>
     <script is:inline>

@@ -292,10 +292,6 @@ export const certificatesByYear: CertificateYear[] = [
     ],
   },
   {
-    year: 2023,
-    certificates: [],
-  },
-  {
     year: 2022,
     certificates: [
       {
@@ -434,7 +430,7 @@ export const certificatesByYear: CertificateYear[] = [
       {
         title: "Basic Ladder Logic Interpretation",
         issuer: "Rockwell Automation",
-        logo: "logos/rockwell_automation.svg",
+        logo: "logos/rockwell_automation.png",
         logoSize: "w-16 h-16",
         link: "/certificates/rockwell/Studio 5000 Logix Designer level 3.pdf",
         isLocal: true,
@@ -442,7 +438,7 @@ export const certificatesByYear: CertificateYear[] = [
       {
         title: "Basic Ladder Logic Programming",
         issuer: "Rockwell Automation",
-        logo: "logos/rockwell_automation.svg",
+        logo: "logos/rockwell_automation.png",
         logoSize: "w-16 h-16",
         link: "/certificates/rockwell/Studio 5000 Logix Designer level 2.pdf",
         isLocal: true,
@@ -450,7 +446,7 @@ export const certificatesByYear: CertificateYear[] = [
       {
         title: "ControlLogix Logix 5000 System Fundamentals",
         issuer: "Rockwell Automation",
-        logo: "logos/rockwell_automation.svg",
+        logo: "logos/rockwell_automation.png",
         logoSize: "w-16 h-16",
         link: "/certificates/rockwell/Studio 5000 Logix Designer level 1.pdf",
         isLocal: true,

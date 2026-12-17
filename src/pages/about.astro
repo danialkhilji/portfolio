@@ -13,7 +13,11 @@ import {
 import { Icon } from "astro-icon/components";
 ---
 
-<BaseLayout title="Muhammad Danial Khilji - About" activePage="about">
+<BaseLayout
+  title="Muhammad Danial Khilji - About"
+  description="Background, skills, publications and languages of Muhammad Danial Khilji, Data Scientist and AI Engineer."
+  activePage="about"
+>
   <div class="max-w-7xl mx-auto px-4 mt-6">
     <div class="flex justify-center">
       <div class="w-full md:w-2/3">
@@ -110,9 +114,9 @@ import { Icon } from "astro-icon/components";
               publications.map((pub) => (
                 <details class="career-accordion group mt-4">
                   <summary class="cursor-pointer list-none text-center">
-                    <h5 class="text-lg font-semibold text-dark-text">
+                    <h3 class="text-lg font-semibold text-dark-text">
                       {pub.title}
-                    </h5>
+                    </h3>
                     <p class="text-sm text-dark-text-muted">
                       {pub.journal} - {pub.date}
                     </p>

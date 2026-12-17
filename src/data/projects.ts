@@ -1,3 +1,7 @@
+import type { ImageMetadata } from "astro";
+import homeosBanner from "../assets/projects/homeos_social_preview.webp";
+import jarvisIcon from "../assets/projects/jarvis_icon.png";
+
 export interface Project {
   title: string;
   date?: string;
@@ -6,8 +10,9 @@ export interface Project {
   contributors?: string;
   githubUrl?: string;
   websiteUrl?: string;
-  image?: string;
-  icon?: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  icon?: ImageMetadata;
 }
 
 export const projects: Project[] = [
@@ -15,7 +20,7 @@ export const projects: Project[] = [
     title: "HomeOS",
     date: "August 2026",
     description:
-      "A self-hosted family operating system designed for a kitchen touchscreen. Manages household tasks, shopping lists, notes, prayer times, birthdays, and weather from a single shared display replacing scattered notes and verbal reminders with one collaborative interface.",
+      "A self-hosted family operating system designed for a kitchen touchscreen. Manages household tasks, shopping lists, notes, prayer times, bin collection days, birthdays, and weather from a single shared display, replacing scattered notes and verbal reminders with one collaborative interface.",
     bullets: [
       "Built with React, TypeScript, Vite, and Tailwind CSS on the frontend; Python 3.12, FastAPI, SQLAlchemy, and SQLite on the backend, fully containerised with Docker Compose.",
       "Features automatic task rotation across family members, recurring tasks (daily/weekly/monthly), reminders with overdue highlighting, and drag-and-drop reorder via dnd-kit.",
@@ -24,22 +29,25 @@ export const projects: Project[] = [
       "Deployed as a PWA with remote access via Tailscale VPN, automated database backups, CI/CD via GitHub Actions, pre-push hooks, and 135+ backend tests.",
     ],
     githubUrl: "https://github.com/danialkhilji/HomeOS/tree/main",
-    image: "projects/homeos_dashboard.jpeg",
+    image: homeosBanner,
+    imageAlt:
+      "HomeOS banner reading 'A self-hosted family dashboard for your kitchen touchscreen', listing chores, shopping lists, calendar, prayer times, bin collection and notes, next to a screenshot of the dashboard",
   },
   {
     title: "Jarvis",
     date: "June 2026",
     description:
-      "A macOS desktop AI assistant inspired by Iron Man's J.A.R.V.I.S. — a floating chat interface with smart model routing, file operations, document editing, image generation, and web search, backed by a FastAPI cloud proxy for authentication, billing, and rate limiting.",
+      "A macOS desktop AI assistant inspired by Iron Man's J.A.R.V.I.S. — an animated floating icon that opens a chat window, with smart model routing, file operations, document editing, image generation and understanding, and web search, backed by a FastAPI cloud proxy for authentication, billing, and rate limiting.",
     bullets: [
-      "Built with Python, Agno agent framework, and CustomTkinter; packaged as a standalone macOS .app with no Python required for end users.",
-      "Multi-model support with in-chat switching (DeepSeek, Gemini, GPT, Claude) and smart auto-routing that picks the best model per query category (code, reasoning, creative, quick).",
+      "Built with Tauri and React for the desktop app and a Python sidecar running the Agno agent framework; packaged as a standalone macOS .app with no Python required for end users.",
+      "Global hotkey (Option+Space) to open the chat from any app, a draggable floating icon with idle, listening, and thinking states, and streaming markdown responses with syntax-highlighted code.",
+      "Multi-model support with in-chat switching (DeepSeek, Gemini, Groq, Claude) and smart auto-routing that picks the best model per query category (code, reasoning, creative, quick).",
       "Secure Mode for fully offline private AI using a local Ollama model, with encrypted SQLite memory and API keys stored in macOS Keychain.",
-      "Document skills including Excel, Word, PowerPoint, PDF reading, AI image generation (FLUX.1) and editing, and sandboxed file operations.",
-      "FastAPI backend proxy deployed on Railway with JWT auth, Stripe subscription billing, rate limiting, and server-side model routing; 180+ desktop app tests and 25 backend tests with GitHub Actions CI.",
+      "Document skills for Word, Excel, and PowerPoint, PDF reading, AI image generation (FLUX.1) and editing (FLUX.1 Kontext), image understanding (Qwen 3.6 vision), and sandboxed file operations.",
+      "FastAPI backend proxy deployed on Railway with JWT auth, email verification, Stripe subscription billing, rate limiting, and GDPR data export and account deletion; 360+ app tests and 120+ backend tests with GitHub Actions CI.",
     ],
     websiteUrl: "https://danialkhilji.github.io/jarvis-website/",
-    icon: "projects/jarvis_icon.png",
+    icon: jarvisIcon,
   },
   {
     title: "Personal Portfolio Website",
