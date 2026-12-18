@@ -22,6 +22,20 @@ function logoPx(sizeClass = "w-8 h-8"): number {
   const match = sizeClass.match(/w-(\d+)/);
   return match ? parseInt(match[1]) * 4 : 32;
 }
+
+// Local files live under the site's base path; external links are used as-is
+function certificateUrl(link: string): string {
+  return link.startsWith("/")
+    ? `${import.meta.env.BASE_URL}${link.slice(1)}`
+    : link;
+}
+
+// Certificates marked `key` in the data, shown in a row at the top
+const keyCertificates = certificatesByYear.flatMap((yearGroup) =>
+  yearGroup.certificates
+    .filter((cert) => cert.key)
+    .map((cert) => ({ ...cert, year: yearGroup.year })),
+);
 ---
 
 <BaseLayout
@@ -35,6 +49,46 @@ function logoPx(sizeClass = "w-8 h-8"): number {
     >
       Certificates
     </h1>
+
+    <section
+      class="max-w-5xl mx-auto mt-6 mb-12 opacity-0 translate-y-5 animate-fadeInUp"
+      aria-labelledby="key-certs-heading"
+    >
+      <h2
+        id="key-certs-heading"
+        class="text-center text-xl font-semibold text-dark-text mb-4"
+      >
+        Key certifications
+      </h2>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          keyCertificates.map((cert) => (
+            <a
+              href={certificateUrl(cert.link)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex flex-col items-center gap-3 p-5 text-center rounded-lg border border-dark-border bg-dark-card no-underline transition-all duration-300 hover:bg-dark-card-hover hover:border-dark-accent/50"
+            >
+              <img
+                src={certificateUrl(cert.certificateImage ?? `/${cert.logo}`)}
+                alt=""
+                width="56"
+                height="56"
+                class="w-14 h-14 rounded object-contain bg-white p-1"
+              />
+              <h3 class="font-medium text-dark-text">{cert.title}</h3>
+              <p class="text-sm text-dark-text-muted mt-auto">
+                {cert.issuer} &middot; {cert.year}
+              </p>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <h2 class="text-center text-xl font-semibold text-dark-text mb-1">
+      All certificates
+    </h2>
     <TimelineAlternating>
       {
         certificatesByYear.map((yearGroup, yi) => (
@@ -47,9 +101,9 @@ function logoPx(sizeClass = "w-8 h-8"): number {
               return (
                 <TimelineCard side={side}>
                   <div class="text-center">
-                    <h2 class="text-lg font-medium text-dark-text">
+                    <h3 class="text-lg font-medium text-dark-text">
                       {cert.title}
-                    </h2>
+                    </h3>
                     {cert.richIssuer ? (
                       <p class="text-sm text-dark-text-muted flex items-center justify-center gap-2">
                         {cert.logo && (
@@ -107,11 +161,7 @@ function logoPx(sizeClass = "w-8 h-8"): number {
                       </p>
                     )}
                     <a
-                      href={
-                        cert.link.startsWith("/")
-                          ? `${import.meta.env.BASE_URL}${cert.link.slice(1)}`
-                          : cert.link
-                      }
+                      href={certificateUrl(cert.link)}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View ${cert.title} certificate`}
