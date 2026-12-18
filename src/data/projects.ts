@@ -15,6 +15,10 @@ export interface Project {
   icon?: ImageMetadata;
   /** 2-4 short technology or topic labels shown on the closed card */
   tags?: string[];
+  /** Shown as a card on the home page */
+  featured?: boolean;
+  /** One-sentence description used on the home page card */
+  summary?: string;
 }
 
 export const projects: Project[] = [
@@ -22,6 +26,9 @@ export const projects: Project[] = [
     title: "HomeOS",
     date: "August 2026",
     tags: ["React", "TypeScript", "FastAPI", "Docker"],
+    featured: true,
+    summary:
+      "A self-hosted family dashboard for a kitchen touchscreen, with chores, shopping lists, calendar, prayer times and bin collection days.",
     description:
       "A self-hosted family operating system designed for a kitchen touchscreen. Manages household tasks, shopping lists, notes, prayer times, bin collection days, birthdays, and weather from a single shared display, replacing scattered notes and verbal reminders with one collaborative interface.",
     bullets: [
@@ -40,6 +47,9 @@ export const projects: Project[] = [
     title: "Jarvis",
     date: "June 2026",
     tags: ["Tauri", "React", "Python", "LLMs"],
+    featured: true,
+    summary:
+      "A macOS desktop AI assistant with a floating chat window, smart routing across several AI models, an offline Secure Mode, and document and image tools.",
     description:
       "A macOS desktop AI assistant inspired by Iron Man's J.A.R.V.I.S. — an animated floating icon that opens a chat window, with smart model routing, file operations, document editing, image generation and understanding, and web search, backed by a FastAPI cloud proxy for authentication, billing, and rate limiting.",
     bullets: [

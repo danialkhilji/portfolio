@@ -4,6 +4,10 @@ import { intro, socialLinks } from "../data/intro";
 import { Icon } from "astro-icon/components";
 import { Image } from "astro:assets";
 import profilePhoto from "../assets/profile.jpg";
+import FeaturedProjectCard from "../components/FeaturedProjectCard.astro";
+import { projects } from "../data/projects";
+
+const featuredProjects = projects.filter((project) => project.featured);
 ---
 
 <BaseLayout
@@ -11,14 +15,14 @@ import profilePhoto from "../assets/profile.jpg";
   description="Portfolio of Muhammad Danial Khilji, a Data Scientist and AI Engineer working on knowledge graphs, LLMs, retrieval and AI agents."
   activePage="home"
 >
-  <div class="min-h-[calc(100vh-56px-60px)] flex items-center">
-    <div class="max-w-7xl mx-auto px-4 w-full">
+  <div class="pt-10 pb-12 md:pt-20 md:pb-16">
+    <div class="max-w-5xl mx-auto px-4 w-full">
       <div
         class="flex flex-col-reverse md:flex-row items-center justify-between gap-10"
       >
         <!-- Text content -->
         <div
-          class="text-center md:text-left md:w-1/2 opacity-0 translate-y-5 animate-fadeInUp"
+          class="text-center md:text-left md:w-3/5 opacity-0 translate-y-5 animate-fadeInUp"
         >
           <h1
             class="text-3xl md:text-5xl font-bold text-dark-text leading-tight"
@@ -27,6 +31,11 @@ import profilePhoto from "../assets/profile.jpg";
           </h1>
           <p class="text-xl md:text-2xl text-dark-accent mt-3">
             {intro.title}
+          </p>
+          <p
+            class="text-base md:text-lg text-dark-text-secondary mt-4 max-w-md mx-auto md:mx-0"
+          >
+            {intro.pitch}
           </p>
           <div
             class="flex items-center gap-4 mt-6 justify-center md:justify-start"
@@ -49,7 +58,7 @@ import profilePhoto from "../assets/profile.jpg";
 
         <!-- Profile photo -->
         <div
-          class="md:w-1/2 flex justify-center md:pl-8 opacity-0 translate-y-5 animate-fadeInUp"
+          class="md:w-2/5 flex justify-center opacity-0 translate-y-5 animate-fadeInUp"
         >
           <Image
             src={profilePhoto}
@@ -64,4 +73,23 @@ import profilePhoto from "../assets/profile.jpg";
       </div>
     </div>
   </div>
+
+  <section
+    class="max-w-5xl mx-auto px-4 pb-12 opacity-0 translate-y-5 animate-fadeInUp"
+    aria-labelledby="featured-heading"
+  >
+    <h2
+      id="featured-heading"
+      class="text-2xl font-semibold text-dark-text mb-6 text-center md:text-left"
+    >
+      Featured projects
+    </h2>
+    <div class="grid gap-6 md:grid-cols-2">
+      {
+        featuredProjects.map((project) => (
+          <FeaturedProjectCard project={project} />
+        ))
+      }
+    </div>
+  </section>
 </BaseLayout>

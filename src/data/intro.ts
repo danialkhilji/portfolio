@@ -7,6 +7,9 @@ export interface SocialLink {
 export const intro = {
   name: "Muhammad Danial Khilji",
   title: "Data Scientist | AI Engineer",
+  // One line shown under the title on the home page
+  pitch:
+    "I build semantic matching, retrieval and AI agent systems at WPP, and my own apps outside work.",
 };
 
 export const socialLinks: SocialLink[] = [
