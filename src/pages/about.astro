@@ -34,9 +34,7 @@ import { Icon } from "astro-icon/components";
               featuredCertifications.map((cert) => (
                 <CertificationBadge
                   text={cert.text}
-                  badgeUrl={cert.badgeUrl}
                   certificateUrl={cert.certificateUrl}
-                  badgeAlt={cert.badgeAlt}
                   textSize={cert.textSize}
                 />
               ))
@@ -134,7 +132,6 @@ import { Icon } from "astro-icon/components";
                       rel="noopener noreferrer"
                       aria-label={`View ${pub.title} paper`}
                       class="text-dark-text-secondary hover:text-dark-accent transition-colors duration-200 inline-block mt-1"
-                      onclick="event.stopPropagation();"
                     >
                       <Icon
                         name="bi:file-earmark-text"

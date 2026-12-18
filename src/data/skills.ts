@@ -113,20 +113,15 @@ export const languages = [
 
 export interface FeaturedCertification {
   text: string;
-  badgeUrl?: string;
   certificateUrl?: string;
-  badgeAlt?: string;
   textSize?: string;
 }
 
 export const featuredCertifications: FeaturedCertification[] = [
   {
     text: "Google Certified Generative AI Leader",
-    badgeUrl:
-      "/certificates/gcp_gen_ai_leader/generative-ai-leader-certification.png",
     certificateUrl:
       "/certificates/gcp_gen_ai_leader/Generative AI Leader certificate.pdf",
-    badgeAlt: "Google Generative AI Leader certification badge",
     textSize: "text-sm md:text-base", // Smaller text
   },
   {
