@@ -30,14 +30,14 @@ export const domains: Skill[] = [
 
 export const technologies: Skill[] = [
   { label: "Python", icon: "devicon:python" },
-  { label: "MySQL", icon: "devicon:mysql" },
+  { label: "MySQL", icon: "simple-icons:mysql" },
   { label: "PostgreSQL", icon: "devicon:postgresql" },
   { label: "SQLite", icon: "devicon:sqlite" },
-  { label: "SQLAlchemy", icon: "devicon:sqlalchemy" },
+  { label: "SQLAlchemy", icon: "simple-icons:sqlalchemy" },
   { label: "R", icon: "devicon:r" },
   { label: "C++", icon: "devicon:cplusplus" },
-  { label: "LangChain", icon: "logos/langgraph-color.svg", iconType: "local" },
-  { label: "LangGraph", icon: "logos/langgraph-color.svg", iconType: "local" },
+  { label: "LangChain", icon: "simple-icons:langchain" },
+  { label: "LangGraph", icon: "simple-icons:langgraph" },
   { label: "Neo4j", icon: "devicon:neo4j" },
   { label: "OpenAI API", icon: "simple-icons:openai" },
   { label: "Anthropic API", icon: "simple-icons:anthropic" },
@@ -48,7 +48,7 @@ export const technologies: Skill[] = [
   },
   { label: "Docker", icon: "devicon:docker" },
   { label: "FastAPI", icon: "devicon:fastapi" },
-  { label: "Pandas", icon: "devicon:pandas" },
+  { label: "Pandas", icon: "simple-icons:pandas" },
   { label: "NumPy", icon: "devicon:numpy" },
   { label: "Scikit-learn", icon: "devicon:scikitlearn" },
   { label: "TensorFlow", icon: "devicon:tensorflow" },
@@ -64,7 +64,7 @@ export const technologies: Skill[] = [
     iconType: "local",
   },
   { label: "PySpark", icon: "devicon:apachespark" },
-  { label: "Flask", icon: "devicon:flask" },
+  { label: "Flask", icon: "simple-icons:flask" },
   { label: "Git", icon: "devicon:git" },
   { label: "VS Code", icon: "devicon:vscode" },
   { label: "Linux", icon: "devicon:linux" },
@@ -84,7 +84,7 @@ export const technologies: Skill[] = [
   { label: "Matlab", icon: "devicon:matlab" },
   { label: "Matlab Simulink", icon: "devicon:matlab" },
   {
-    label: "Google Studio",
+    label: "Looker Studio",
     icon: "logos/google-datastudio.svg",
     iconType: "local",
   },
@@ -95,13 +95,13 @@ export const technologies: Skill[] = [
   },
   { label: "Weka", icon: "logos/weka.svg", iconType: "local" },
   { label: "React", icon: "devicon:react" },
-  { label: "Astro", icon: "devicon:astro" },
+  { label: "Astro", icon: "simple-icons:astro" },
   { label: "TypeScript", icon: "devicon:typescript" },
   { label: "Tailwind CSS", icon: "devicon:tailwindcss" },
   { label: "HTML/CSS", icon: "devicon:html5" },
   { label: "JavaScript", icon: "devicon:javascript" },
   { label: "GitHub Actions", icon: "devicon:githubactions" },
-  { label: "GitHub Pages", icon: "devicon:github" },
+  { label: "GitHub Pages", icon: "simple-icons:github" },
 ];
 
 export const languages = [
@@ -113,20 +113,15 @@ export const languages = [
 
 export interface FeaturedCertification {
   text: string;
-  badgeUrl?: string;
   certificateUrl?: string;
-  badgeAlt?: string;
   textSize?: string;
 }
 
 export const featuredCertifications: FeaturedCertification[] = [
   {
     text: "Google Certified Generative AI Leader",
-    badgeUrl:
-      "/certificates/gcp_gen_ai_leader/generative-ai-leader-certification.png",
     certificateUrl:
       "/certificates/gcp_gen_ai_leader/Generative AI Leader certificate.pdf",
-    badgeAlt: "Google Generative AI Leader certification badge",
     textSize: "text-sm md:text-base", // Smaller text
   },
   {

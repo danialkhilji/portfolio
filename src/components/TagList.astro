@@ -1,0 +1,22 @@
+---
+// Small technology/topic labels shown on project cards
+interface Props {
+  tags: string[];
+  class?: string;
+}
+
+const { tags, class: className } = Astro.props;
+---
+
+<ul
+  class:list={["flex flex-wrap gap-1.5 list-none p-0 m-0", className]}
+  aria-label="Technologies"
+>
+  {
+    tags.map((tag) => (
+      <li class="text-xs px-2 py-0.5 rounded-full border border-dark-border bg-dark-bg/40 text-dark-text-muted">
+        {tag}
+      </li>
+    ))
+  }
+</ul>

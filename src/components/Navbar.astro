@@ -22,20 +22,43 @@ const navItems = [
   <button
     id="nav-toggle"
     class="md:hidden p-2 text-dark-text"
-    aria-label="Toggle navigation"
+    aria-label="Open menu"
     aria-expanded="false"
+    aria-controls="nav-menu"
   >
-    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg
+      data-icon="open"
+      class="w-6 h-6"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
       <path
         stroke-linecap="round"
         stroke-linejoin="round"
         stroke-width="2"
         d="M4 6h16M4 12h16M4 18h16"></path>
     </svg>
+    <svg
+      data-icon="close"
+      class="w-6 h-6 hidden"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M6 6l12 12M18 6L6 18"></path>
+    </svg>
   </button>
+  <!-- Phones: a drop-down panel below the pill. Laptops: an inline row (unchanged). -->
   <ul
     id="nav-menu"
-    class="hidden md:flex flex-col md:flex-row items-center list-none m-0 p-0"
+    class="hidden md:flex flex-col md:flex-row items-stretch md:items-center list-none m-0 px-0 py-2 md:py-0 absolute md:static top-full left-1/2 -translate-x-1/2 md:translate-x-0 mt-2 md:mt-0 w-56 md:w-auto rounded-2xl md:rounded-none bg-dark-card md:bg-transparent border border-dark-border md:border-0 shadow-lg md:shadow-none"
   >
     {
       navItems.map((item) => (
@@ -43,7 +66,7 @@ const navItems = [
           <a
             href={item.href}
             class:list={[
-              "block mx-2.5 my-1 md:my-0 font-medium transition-colors duration-300 no-underline",
+              "block mx-2 md:mx-2.5 px-4 md:px-0 py-2.5 md:py-0 text-center font-medium transition-colors duration-300 no-underline",
               activePage === item.page
                 ? "text-dark-accent font-semibold"
                 : "text-dark-text-secondary hover:text-dark-accent",
@@ -59,15 +82,46 @@ const navItems = [
 </nav>
 
 <script>
-  // Runs on first load and after every client-side navigation, because the
-  // router swaps in a new navbar that needs its own click handler.
-  document.addEventListener("astro:page-load", () => {
-    const toggle = document.getElementById("nav-toggle");
-    const menu = document.getElementById("nav-menu");
-    toggle?.addEventListener("click", () => {
-      const expanded = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!expanded));
-      menu?.classList.toggle("hidden");
-    });
+  // The router swaps in a fresh navbar on every page change, so these
+  // listeners are added to the document once and look up the current
+  // elements whenever an event happens.
+  const parts = () => ({
+    toggle: document.getElementById("nav-toggle"),
+    menu: document.getElementById("nav-menu"),
+  });
+
+  const isOpen = () => parts().toggle?.getAttribute("aria-expanded") === "true";
+
+  const setOpen = (open: boolean) => {
+    const { toggle, menu } = parts();
+    if (!toggle || !menu) return;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    toggle
+      .querySelector("[data-icon='open']")
+      ?.classList.toggle("hidden", open);
+    toggle
+      .querySelector("[data-icon='close']")
+      ?.classList.toggle("hidden", !open);
+    menu.classList.toggle("hidden", !open);
+    menu.classList.toggle("flex", open);
+  };
+
+  // Toggle on the button; close when a menu link or anything outside is tapped
+  document.addEventListener("click", (event) => {
+    const { toggle, menu } = parts();
+    const target = event.target as Element;
+    if (toggle?.contains(target)) {
+      setOpen(!isOpen());
+    } else if (isOpen() && (!menu?.contains(target) || target.closest("a"))) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isOpen()) {
+      setOpen(false);
+      parts().toggle?.focus();
+    }
   });
 </script>

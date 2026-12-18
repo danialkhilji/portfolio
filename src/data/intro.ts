@@ -7,6 +7,9 @@ export interface SocialLink {
 export const intro = {
   name: "Muhammad Danial Khilji",
   title: "Data Scientist | AI Engineer",
+  // One line shown under the title on the home page
+  pitch:
+    "I build semantic matching, retrieval and AI agent systems at WPP, and my own apps outside work.",
 };
 
 export const socialLinks: SocialLink[] = [
@@ -28,7 +31,7 @@ export const socialLinks: SocialLink[] = [
   {
     label: "ResearchGate",
     url: "https://www.researchgate.net/profile/Danial-Khilji",
-    icon: "bi:journal-text",
+    icon: "simple-icons:researchgate",
   },
   {
     label: "Email",

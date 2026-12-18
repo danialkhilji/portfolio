@@ -7,6 +7,8 @@ export interface Certificate {
   isLocal: boolean;
   richIssuer?: string;
   certificateImage?: string;
+  /** Shown in the "Key certifications" row at the top of the page */
+  key?: boolean;
 }
 
 export interface CertificateYear {
@@ -109,6 +111,7 @@ export const certificatesByYear: CertificateYear[] = [
       },
       {
         title: "Generative AI Leader Certificate",
+        key: true,
         issuer: "Google Cloud",
         logo: "logos/gcp.svg",
         link: "/certificates/gcp_gen_ai_leader/Generative AI Leader certificate.pdf",
@@ -160,6 +163,7 @@ export const certificatesByYear: CertificateYear[] = [
       },
       {
         title: "Machine Learning in Production (MLOps)",
+        key: true,
         issuer: "DeepLearning.AI",
         logo: "logos/deep_learning_ai.svg",
         logoSize: "w-7 h-7",
@@ -173,6 +177,7 @@ export const certificatesByYear: CertificateYear[] = [
     certificates: [
       {
         title: "Data Science Professional",
+        key: true,
         issuer: "Royal Statistical Society",
         logo: "logos/rss.svg",
         logoSize: "w-14 h-14",
@@ -183,6 +188,7 @@ export const certificatesByYear: CertificateYear[] = [
       },
       {
         title: "Professional Data Analyst",
+        key: true,
         issuer: "Royal Statistical Society",
         logo: "logos/rss.svg",
         logoSize: "w-14 h-14",

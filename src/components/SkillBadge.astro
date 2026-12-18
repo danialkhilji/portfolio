@@ -44,4 +44,11 @@ const { label, icon, iconType = "iconify" } = Astro.props;
   .skill-badge:hover .skill-icon {
     filter: grayscale(0);
   }
+
+  /* Phones and tablets can't hover, so show the icons in colour there */
+  @media (hover: none) {
+    .skill-icon {
+      filter: grayscale(0);
+    }
+  }
 </style>
