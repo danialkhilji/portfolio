@@ -4,7 +4,9 @@ import Card from "../components/Card.astro";
 import Accordion from "../components/Accordion.astro";
 import TimelineVertical from "../components/TimelineVertical.astro";
 import TimelineYearMarker from "../components/TimelineYearMarker.astro";
+import TagList from "../components/TagList.astro";
 import { projects } from "../data/projects";
+import { slugify } from "../utils/slug";
 import { Icon } from "astro-icon/components";
 import { Image } from "astro:assets";
 
@@ -44,7 +46,11 @@ for (const project of projects) {
           <div>
             {group.year && <TimelineYearMarker year={group.year} />}
             {group.projects.map((project) => (
-              <div class="timeline-item relative mb-7">
+              <div
+                id={slugify(project.title)}
+                data-project
+                class="timeline-item relative mb-7 scroll-mt-32"
+              >
                 <Card>
                   <Accordion>
                     <Fragment slot="summary">
@@ -55,6 +61,12 @@ for (const project of projects) {
                         <p class="text-sm text-dark-text-muted">
                           {project.date}
                         </p>
+                      )}
+                      {project.tags && (
+                        <TagList
+                          tags={project.tags}
+                          class="justify-center mt-2 mb-1"
+                        />
                       )}
                       {project.githubUrl && (
                         <a
@@ -133,3 +145,22 @@ for (const project of projects) {
     </TimelineVertical>
   </div>
 </BaseLayout>
+
+<script>
+  // A link such as /projects/#homeos (used by the home page cards) opens that
+  // project's card and scrolls to it.
+  const openProjectFromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const target = document.querySelector<HTMLElement>(
+      `[data-project][id="${CSS.escape(id)}"]`,
+    );
+    const details = target?.querySelector("details");
+    if (!target || !details) return;
+    details.open = true;
+    target.scrollIntoView({ block: "start" });
+  };
+
+  document.addEventListener("astro:page-load", openProjectFromHash);
+  window.addEventListener("hashchange", openProjectFromHash);
+</script>
